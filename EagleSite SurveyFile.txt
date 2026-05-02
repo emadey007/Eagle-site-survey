@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagle Site Consult - Customer Feedback Survey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #1e40af;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-number {
+            background: #1e40af;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        .field-group {
+            margin-bottom: 24px;
+        }
+
+        .field-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .form-card {
+                padding: 24px;
+            }
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rating-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rating-btn:hover {
+            border-color: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .rating-btn.selected {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .rating-scale-10 .rating-btn {
+            width: 42px;
+            height: 42px;
+            font-size: 14px;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .radio-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: #1e40af;
+            background: #f8fafc;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: #1e40af;
+        }
+
+        .radio-option.selected {
+            border-color: #1e40af;
+            background: #eff6ff;
+        }
+
+        .radio-label-text {
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .feature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .feature-name {
+            font-weight: 500;
+            color: #334155;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .feature-rating {
+            display: flex;
+            gap: 6px;
+        }
+
+        .feature-rating .rating-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 10px 24px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: #1e40af;
+        }
+
+        .option-btn.selected {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+        }
+
+        .success-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            color: #64748b;
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+
+        .error-text {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        input.error,
+        textarea.error,
+        select.error {
+            border-color: #dc2626;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <div class="logo-text">Eagle Site Consult</div>
+            </div>
+            <h1>Customer Feedback Survey</h1>
+            <p class="subtitle">Help us understand your experience and improve our construction visibility platform. Your feedback shapes our future.</p>
+        </div>
+
+        <!-- Form -->
+        <form id="surveyForm" class="form-card">
+            <!-- Hidden Web3Forms fields -->
+            <input type="hidden" name="access_key" value="387184">
+            <input type="hidden" name="subject" value="New Eagle Site Survey Response">
+            <input type="hidden" name="from_name" value="Eagle Site Survey">
+            <input type="checkbox" name="botcheck" style="display:none;">
+
+            <!-- Contact Info -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-number">0</span>
+                    Your Information
+                </div>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label>Full Name<span class="required">*</span></label>
+                        <input type="text" name="name" id="name" required placeholder="Your full name">
+                        <div class="error-text" id="name-error" style="display:none;">Name is required</div>
+                    </div>
+                    <div class="field-group">
+                        <label>Email Address<span class="required">*</span></label>
+                        <input type="email" name="email" id="email" required placeholder="your.email@company.com">
+                        <div class="error-text" id="email-error" style="display:none;">Valid email is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-number">1</span>
+                    Website Experience & Value
+                </div>
+
+                <div class="field-group">
+                    <label>How clear is Eagle Site's value proposition after visiting the site?<span class="required">*</span></label>
+                    <div class="rating-scale" data-field="valuePropClarity">
+                        <button type="button" class="rating-btn" data-value="1">1</button>
+                        <button type="button" class="rating-btn" data-value="2">2</button>
+                        <button type="button" class="rating-btn" data-value="3">3</button>
+                        <button type="button" class="rating-btn" data-value="4">4</button>
+                        <button type="button" class="rating-btn" data-value="5">5</button>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Not clear at all</span>
+                        <span>Very clear</span>
+                    </div>
+                    <input type="hidden" name="valuePropClarity" id="valuePropClarity">
+                </div>
+
+                <div class="field-group">
+                    <label>Which stage of the "Four Stages" flow sounds most valuable to your team?<span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="mostValuableStage" value="Capture - 360° walkthroughs">
+                            <span class="radio-label-text"><strong>Capture</strong> - 360° walkthroughs & geotagged site photos</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mostValuableStage" value="Organize - Auto-linked to floorplans">
+                            <span class="radio-label-text"><strong>Organize</strong> - Auto-linked to floorplans & timelines</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mostValuableStage" value="Share - Role-aware client portals">
+                            <span class="radio-label-text"><strong>Share</strong> - Role-aware client portal access</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mostValuableStage" value="Decide - Evidence-backed calls">
+                            <span class="radio-label-text"><strong>Decide</strong> - Evidence-backed progress calls</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>On a scale of 1-10, how important is "evidence-led reporting" to your current project delivery?<span class="required">*</span></label>
+                    <div class="rating-scale rating-scale-10" data-field="evidenceLedImportance">
+                        <button type="button" class="rating-btn" data-value="1">1</button>
+                        <button type="button" class="rating-btn" data-value="2">2</button>
+                        <button type="button" class="rating-btn" data-value="3">3</button>
+                        <button type="button" class="rating-btn" data-value="4">4</button>
+                        <button type="button" class="rating-btn" data-value="5">5</button>
+                        <button type="button" class="rating-btn" data-value="6">6</button>
+                        <button type="button" class="rating-btn" data-value="7">7</button>
+                        <button type="button" class="rating-btn" data-value="8">8</button>
+                        <button type="button" class="rating-btn" data-value="9">9</button>
+                        <button type="button" class="rating-btn" data-value="10">10</button>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Not important</span>
+                        <span>Critical</span>
+                    </div>
+                    <input type="hidden" name="evidenceLedImportance" id="evidenceLedImportance">
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-number">2</span>
+                    Service Experience & Feature Importance
+                </div>
+
+                <div class="field-group">
+                    <label>Overall Satisfaction with Eagle Site<span class="required">*</span></label>
+                    <div class="rating-scale" data-field="satisfaction">
+                        <button type="button" class="rating-btn" data-value="1">1</button>
+                        <button type="button" class="rating-btn" data-value="2">2</button>
+                        <button type="button" class="rating-btn" data-value="3">3</button>
+                        <button type="button" class="rating-btn" data-value="4">4</button>
+                        <button type="button" class="rating-btn" data-value="5">5</button>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Very Unsatisfied</span>
+                        <span>Very Satisfied</span>
+                    </div>
+                    <input type="hidden" name="satisfaction" id="satisfaction">
+                </div>
+
+                <div class="field-group" style="margin-top: 24px;">
+                    <label>How important is each feature to your operations? (1 = Not important, 5 = Critical)</label>
+                    <div class="feature-row">
+                        <span class="feature-name">360° Walkthroughs & Site Capture</span>
+                        <div class="feature-rating" data-field="feature_360Tours">
+                            <button type="button" class="rating-btn" data-value="1">1</button>
+                            <button type="button" class="rating-btn" data-value="2">2</button>
+                            <button type="button" class="rating-btn" data-value="3">3</button>
+                            <button type="button" class="rating-btn" data-value="4">4</button>
+                            <button type="button" class="rating-btn" data-value="5">5</button>
+                        </div>
+                        <input type="hidden" name="feature_360Tours" id="feature_360Tours">
+                    </div>
+                    <div class="feature-row">
+                        <span class="feature-name">Professional Report Generation</span>
+                        <div class="feature-rating" data-field="feature_Reports">
+                            <button type="button" class="rating-btn" data-value="1">1</button>
+                            <button type="button" class="rating-btn" data-value="2">2</button>
+                            <button type="button" class="rating-btn" data-value="3">3</button>
+                            <button type="button" class="rating-btn" data-value="4">4</button>
+                            <button type="button" class="rating-btn" data-value="5">5</button>
+                        </div>
+                        <input type="hidden" name="feature_Reports" id="feature_Reports">
+                    </div>
+                    <div class="feature-row">
+                        <span class="feature-name">Client Portal Access</span>
+                        <div class="feature-rating" data-field="feature_Portal">
+                            <button type="button" class="rating-btn" data-value="1">1</button>
+                            <button type="button" class="rating-btn" data-value="2">2</button>
+                            <button type="button" class="rating-btn" data-value="3">3</button>
+                            <button type="button" class="rating-btn" data-value="4">4</button>
+                            <button type="button" class="rating-btn" data-value="5">5</button>
+                        </div>
+                        <input type="hidden" name="feature_Portal" id="feature_Portal">
+                    </div>
+                    <div class="feature-row">
+                        <span class="feature-name">Real-time Progress Tracking</span>
+                        <div class="feature-rating" data-field="feature_RealTime">
+                            <button type="button" class="rating-btn" data-value="1">1</button>
+                            <button type="button" class="rating-btn" data-value="2">2</button>
+                            <button type="button" class="rating-btn" data-value="3">3</button>
+                            <button type="button" class="rating-btn" data-value="4">4</button>
+                            <button type="button" class="rating-btn" data-value="5">5</button>
+                        </div>
+                        <input type="hidden" name="feature_RealTime" id="feature_RealTime">
+                    </div>
+                    <div class="feature-row">
+                        <span class="feature-name">Timeline & Milestone Visibility</span>
+                        <div class="feature-rating" data-field="feature_Timeline">
+                            <button type="button" class="rating-btn" data-value="1">1</button>
+                            <button type="button" class="rating-btn" data-value="2">2</button>
+                            <button type="button" class="rating-btn" data-value="3">3</button>
+                            <button type="button" class="rating-btn" data-value="4">4</button>
+                            <button type="button" class="rating-btn" data-value="5">5</button>
+                        </div>
+                        <input type="hidden" name="feature_Timeline" id="feature_Timeline">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-number">3</span>
+                    Pricing & Commitment
+                </div>
+
+                <div class="field-group">
+                    <label>What would you be willing to pay for a Monthly Subscription (per site/user)?</label>
+                    <select name="monthlyBudget" id="monthlyBudget">
+                        <option value="">Select a budget range...</option>
+                        <option value="Under $100/month">Under $100/month</option>
+                        <option value="$100-$250/month">$100-$250/month</option>
+                        <option value="$250-$500/month">$250-$500/month</option>
+                        <option value="$500-$1,000/month">$500-$1,000/month</option>
+                        <option value="$1,000-$2,000/month">$1,000-$2,000/month</option>
+                        <option value="Over $2,000/month">Over $2,000/month</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label>What would you consider a fair Annual Rate for full platform access?</label>
+                    <input type="text" name="annualBudget" id="annualBudget" placeholder="e.g., $5,000 - $15,000 per year">
+                </div>
+
+                <div class="field-group">
+                    <label>If you prefer a Fixed Contract basis (e.g., per project duration), what is your expected budget?</label>
+                    <input type="text" name="contractBudget" id="contractBudget" placeholder="e.g., $10,000 - $50,000 per project">
+                </div>
+
+                <div class="field-group">
+                    <label>Which billing model best fits your company's procurement process?</label>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="billingModel" value="Monthly Pay-as-you-go">
+                            <span class="radio-label-text">Monthly Pay-as-you-go</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="billingModel" value="Annual (Discounted)">
+                            <span class="radio-label-text">Annual (Discounted)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="billingModel" value="Project-based/Contract">
+                            <span class="radio-label-text">Project-based/Contract</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-number">4</span>
+                    Final Thoughts
+                </div>
+
+                <div class="field-group">
+                    <label>Would you recommend Eagle Site to other construction teams?<span class="required">*</span></label>
+                    <div class="button-group" data-field="wouldRecommend">
+                        <button type="button" class="option-btn" data-value="Yes">Yes</button>
+                        <button type="button" class="option-btn" data-value="No">No</button>
+                        <button type="button" class="option-btn" data-value="Not Sure">Not Sure</button>
+                    </div>
+                    <input type="hidden" name="wouldRecommend" id="wouldRecommend">
+                </div>
+
+                <div class="field-group">
+                    <label>Additional Feedback (Optional)</label>
+                    <textarea name="feedback" id="feedback" placeholder="Tell us about your experience, suggestions, or areas for improvement..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText">Submit Response</span>
+            </button>
+        </form>
+
+        <!-- Success message -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Thank You!</h2>
+            <p class="success-text">Your response has been successfully submitted. A confirmation email has been sent to your inbox. The Eagle Site team will review your feedback shortly.</p>
+            <p style="color:#94a3b8; font-size:14px;">You may now close this page.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Eagle Site Consult · <a href="mailto:info@eaglesiteconsult.com">info@eaglesiteconsult.com</a> · <a href="https://eaglesiteconsult.com" target="_blank">eaglesiteconsult.com</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Handle rating scale buttons
+        document.querySelectorAll('[data-field]').forEach(group => {
+            const fieldName = group.dataset.field;
+            group.querySelectorAll('.rating-btn, .option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    group.querySelectorAll('.rating-btn, .option-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const hiddenInput = document.getElementById(fieldName);
+                    if (hiddenInput) hiddenInput.value = this.dataset.value;
+                });
+            });
+        });
+
+        // Handle radio option styling
+        document.querySelectorAll('.radio-option input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll(`.radio-option input[name="${this.name}"]`).forEach(r => {
+                    r.closest('.radio-option').classList.remove('selected');
+                });
+                this.closest('.radio-option').classList.add('selected');
+            });
+        });
+
+        // Form submission
+        document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const satisfaction = document.getElementById('satisfaction').value;
+            const wouldRecommend = document.getElementById('wouldRecommend').value;
+            
+            let hasErrors = false;
+            
+            if (!name) {
+                document.getElementById('name-error').style.display = 'block';
+                document.getElementById('name').classList.add('error');
+                hasErrors = true;
+            }
+            
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('email-error').style.display = 'block';
+                document.getElementById('email').classList.add('error');
+                hasErrors = true;
+            }
+            
+            if (!satisfaction) {
+                alert('Please rate your overall satisfaction with Eagle Site.');
+                hasErrors = true;
+            }
+            
+            if (!wouldRecommend) {
+                alert('Please answer the recommendation question.');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return;
+            
+            // Disable button & show loading
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span> Submitting...';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const dataObj = Object.fromEntries(formData.entries());
+            
+            // Add formatted summary for the email
+            const summary = `
+SECTION 1: WEBSITE EXPERIENCE & VALUE
+Value Proposition Clarity: ${dataObj.valuePropClarity}/5
+Most Valuable Stage: ${dataObj.mostValuableStage}
+Evidence-Led Importance: ${dataObj.evidenceLedImportance}/10
+
+SECTION 2: SERVICE EXPERIENCE
+Overall Satisfaction: ${dataObj.satisfaction}/5
+
+FEATURE IMPORTANCE
+- 360° Walkthroughs: ${dataObj.feature_360Tours || 'N/A'}/5
+- Professional Reports: ${dataObj.feature_Reports || 'N/A'}/5
+- Client Portal: ${dataObj.feature_Portal || 'N/A'}/5
+- Real-time Tracking: ${dataObj.feature_RealTime || 'N/A'}/5
+- Timeline Visibility: ${dataObj.feature_Timeline || 'N/A'}/5
+
+SECTION 3: PRICING & COMMITMENT
+Monthly Budget: ${dataObj.monthlyBudget || 'Not specified'}
+Annual Budget: ${dataObj.annualBudget || 'Not specified'}
+Contract Budget: ${dataObj.contractBudget || 'Not specified'}
+Billing Model: ${dataObj.billingModel || 'Not specified'}
+
+FINAL THOUGHTS
+Would Recommend: ${dataObj.wouldRecommend}
+Additional Feedback: ${dataObj.feedback || 'None'}
+            `;
+            
+            formData.append('message', summary);
+            formData.append('replyto', email);
+            
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Show success message
+                    document.getElementById('surveyForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    alert('There was an error submitting the form. Please try again.');
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Submit Response';
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('There was an error submitting the form. Please try again.');
+                submitBtn.disabled = false;
+                btnText.textContent = 'Submit Response';
+            }
+        });
+
+        // Clear errors on input
+        ['name', 'email'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                document.getElementById(`${id}-error`).style.display = 'none';
+                this.classList.remove('error');
